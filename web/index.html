@@ -5,18 +5,51 @@
   <title>Watch Your Hat</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      background: #000;
+      background: #111;
+      color: #ddd;
+      font-family: monospace;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      height: 100vh;
-      overflow: hidden;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
     }
+
     canvas { display: block; image-rendering: pixelated; }
+
+    .below {
+      margin-top: 32px;
+      display: flex;
+      gap: 48px;
+      width: 800px;
+      max-width: 100%;
+    }
+
+    section { flex: 1; }
+
+    h2 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 3px 0; font-size: 14px; line-height: 1.6; }
+    td:first-child { color: #aaa; padding-right: 16px; white-space: nowrap; }
+    td:last-child { color: #eee; }
+
+    .credits td:first-child { color: #eee; }
+    .credits td:last-child  { color: #666; }
   </style>
 </head>
 <body>
+  <!-- Phaser mounts the canvas here, before .below -->
+  <div id="game-container"></div>
+
   <!-- Phaser 3 via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
 
@@ -32,5 +65,28 @@
   <script src="scenes/BootScene.js"></script>
   <script src="scenes/GameScene.js"></script>
   <script src="game.js"></script>
+
+  <div class="below">
+    <section>
+      <h2>Controls</h2>
+      <table><tbody>
+        <tr><td>WASD</td>        <td>Move</td></tr>
+        <tr><td>Mouse</td>       <td>Aim</td></tr>
+        <tr><td>Left click</td>  <td>Shoot</td></tr>
+        <tr><td>Right click</td> <td>Melee</td></tr>
+        <tr><td>R</td>           <td>Reload</td></tr>
+      </tbody></table>
+    </section>
+
+    <section>
+      <h2>Credits</h2>
+      <table class="credits"><tbody>
+        <tr><td>Hayley M</td>     <td>core</td></tr>
+        <tr><td>Sterling W</td>   <td>multiplayer</td></tr>
+        <tr><td>Blake B</td>      <td>graphics</td></tr>
+        <tr><td>Bennett B</td>    <td>audio</td></tr>
+      </tbody></table>
+    </section>
+  </div>
 </body>
 </html>
