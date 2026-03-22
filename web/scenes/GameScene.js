@@ -52,12 +52,12 @@ class GameScene extends Phaser.Scene {
           this.sound.play('reload');
         }
       }
-      if (e.key === 'i' || e.key === 'I') {
-        this.invincible = !this.invincible;
-      }
-      if (e.key === 'p' || e.key === 'P') {
-        this.worldPaused = !this.worldPaused;
-      }
+      //if (e.key === 'i' || e.key === 'I') {
+      //  this.invincible = !this.invincible;
+      //}
+      //if (e.key === 'p' || e.key === 'P') {
+      //  this.worldPaused = !this.worldPaused;
+      //}
     });
 
     this.invincible  = false;
@@ -222,7 +222,7 @@ class GameScene extends Phaser.Scene {
     // ── HUD updates ───────────────────────────────────────────
     this.ammoText.setText(hero.reloadTimeout > 0 ? 'Reloading...' : String(hero.ammo));
     this.invincibleText.setVisible(this.invincible);
-    this.pausedText.setVisible(this.worldPaused);
+    this.pausedText.setVisible(false); // this.worldPaused;
     this.drawHeroHP();
   }
 
