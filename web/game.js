@@ -1,5 +1,5 @@
-// Prevent right-click context menu on the game canvas
-document.addEventListener('contextmenu', e => e.preventDefault());
+// Prevent right-click context menu on the canvas only
+document.getElementById('game-container').addEventListener('contextmenu', e => e.preventDefault());
 
 const game = new Phaser.Game({
   type: Phaser.CANVAS,
@@ -9,6 +9,6 @@ const game = new Phaser.Game({
   backgroundColor: '#2c7113',
   scene: [BootScene, GameScene],
   input: {
-    mouse: { preventDefaultWheel: true },
+    mouse: { preventDefaultWheel: false },
   },
 });
