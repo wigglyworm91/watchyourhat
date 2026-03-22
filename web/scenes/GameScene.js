@@ -44,9 +44,20 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer) => {
       if (pointer.button === 0) this.mouseLeft = false;
     });
-    this.input.keyboard.on('keydown', () => {
-      if (!this.gameStarted) this.startGame();
+    this.input.keyboard.on('keydown', (e) => {
+      if (!this.gameStarted) { this.startGame(); return; }
+      if (e.key === 'r' || e.key === 'R') {
+        if (this.hero.alive && this.hero.ammo < this.hero.CLIP && this.hero.reloadTimeout <= 0) {
+          this.hero.startReload();
+          this.sound.play('reload');
+        }
+      }
+      if (e.key === 'i' || e.key === 'I') {
+        this.invincible = !this.invincible;
+      }
     });
+
+    this.invincible = false;
 
     // ── Bullet tracer line (world-space Graphics) ─────────────
     this.bulletLine = this.add.graphics().setDepth(3);
@@ -76,6 +87,11 @@ class GameScene extends Phaser.Scene {
     this.fpsText = this.add.text(5, 5, '', {
       color: '#ffffff', fontSize: '13px', fontFamily: 'monospace',
     }).setScrollFactor(0).setDepth(9);
+
+    // Invincibility indicator (top-right)
+    this.invincibleText = this.add.text(SW - 10, 5, 'INVINCIBLE', {
+      color: '#ffff00', fontSize: '13px', fontFamily: 'monospace',
+    }).setOrigin(1, 0).setScrollFactor(0).setDepth(9).setVisible(false);
 
     // ── Crosshair ─────────────────────────────────────────────
     this.crosshair = this.add.image(SW / 2, SH / 2, 'tiles-bottom', 'crosshair')
@@ -170,7 +186,7 @@ class GameScene extends Phaser.Scene {
     this.gems = this.gems.filter(g => g.active);
 
     // ── Enemy contact damage ──────────────────────────────────
-    if (hero.alive && this.time.now > this.spawnImmunityUntil) {
+    if (hero.alive && !this.invincible && this.time.now > this.spawnImmunityUntil) {
       for (const e of this.enemies) {
         if (!e.alive || e.attackTimeout > 0) continue;
         const dx = Math.abs(hero.x - e.x);
@@ -194,6 +210,7 @@ class GameScene extends Phaser.Scene {
 
     // ── HUD updates ───────────────────────────────────────────
     this.ammoText.setText(hero.reloadTimeout > 0 ? 'Reloading...' : String(hero.ammo));
+    this.invincibleText.setVisible(this.invincible);
     this.drawHeroHP();
   }
 
