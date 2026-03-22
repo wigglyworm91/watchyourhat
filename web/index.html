@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Watch Your Hat</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas { display: block; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <!-- Phaser 3 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+  <!-- Game modules (order matters: config → utils → assets → entities → scenes → boot) -->
+  <script src="config.js"></script>
+  <script src="prng.js"></script>
+  <script src="mapgen.js"></script>
+  <script src="entities/Gem.js"></script>
+  <script src="entities/HealthBar.js"></script>
+  <script src="entities/Hero.js"></script>
+  <script src="entities/Cat.js"></script>
+  <script src="entities/Ethunterone.js"></script>
+  <script src="scenes/BootScene.js"></script>
+  <script src="scenes/GameScene.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

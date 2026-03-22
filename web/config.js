@@ -1,0 +1,8 @@
+const Config = {
+  PIXELS_PER_TILE: 45,
+  TILES_PER_BLOCK: 32,
+  PIXELS_PER_BLOCK: 1440,
+  BG_COLOR: 0x2c7113,  // (44, 113, 19) as hex
+  SCREEN_WIDTH: 800,
+  SCREEN_HEIGHT: 600,
+};
