@@ -9,7 +9,7 @@ class Cat extends Phaser.GameObjects.Image {
     this.health      = 50;
     this.alive       = true;
     this.aggro       = false;
-    this.speed       = 540;           // px/s (original: 9 px/frame × 60 fps)
+    this.speed       = 300;           // px/s (~1.5× hero speed of 200)
     this.aware       = 45 * 4;        // pixel radius (~180px) — matches original
     this.power       = 20;
     this.attackTimeout = 0;           // ms until next attack allowed

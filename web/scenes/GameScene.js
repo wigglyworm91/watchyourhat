@@ -98,16 +98,19 @@ class GameScene extends Phaser.Scene {
     this.bulletIcon.setVisible(true);
     this.ammoText.setVisible(true);
 
-    // Fade title out
+    // Fade title out quickly
     this.tweens.add({
       targets: this.titleImage,
       alpha: 0,
-      duration: 2000,
+      duration: 500,
       onComplete: () => this.titleImage.destroy(),
     });
 
     // Load initial 3×3 blocks
     this.updateBlocks(0);
+
+    // Spawn immunity: no contact damage for the first 3 seconds
+    this.spawnImmunityUntil = this.time.now + 3000;
 
     // Background music
     this.sound.play('jungle', { loop: true, volume: 0.5 });
@@ -167,7 +170,7 @@ class GameScene extends Phaser.Scene {
     this.gems = this.gems.filter(g => g.active);
 
     // ── Enemy contact damage ──────────────────────────────────
-    if (hero.alive) {
+    if (hero.alive && this.time.now > this.spawnImmunityUntil) {
       for (const e of this.enemies) {
         if (!e.alive || e.attackTimeout > 0) continue;
         const dx = Math.abs(hero.x - e.x);
@@ -210,10 +213,23 @@ class GameScene extends Phaser.Scene {
   // ── Game over ────────────────────────────────────────────────
   handleGameOver() {
     this.isGameOver = true;
+    this.mouseLeft  = false;
     this.sound.stopAll();
     this.sound.play('gameover', { loop: true });
     this.add.image(Config.SCREEN_WIDTH / 2, Config.SCREEN_HEIGHT / 2, 'gameover')
       .setScrollFactor(0).setDepth(10);
+
+    // After 2 s, accept any input to restart
+    this.time.delayedCall(2000, () => {
+      this.add.text(Config.SCREEN_WIDTH / 2, Config.SCREEN_HEIGHT - 40,
+        'Press any key or click to restart',
+        { color: '#ffffff', fontSize: '18px', fontFamily: 'monospace' }
+      ).setOrigin(0.5).setScrollFactor(0).setDepth(10);
+
+      const restart = () => this.scene.restart();
+      this.input.keyboard.once('keydown', restart);
+      this.input.once('pointerdown', restart);
+    });
   }
 
   // ── Shooting (raycasting) ────────────────────────────────────

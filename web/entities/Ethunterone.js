@@ -8,7 +8,7 @@ class Ethunterone extends Phaser.GameObjects.Image {
     this.maxHealth   = 30;
     this.health      = 30;
     this.alive       = true;
-    this.speed       = 180;           // px/s (original: 3 px/frame × 60 fps)
+    this.speed       = 100;           // px/s (slower ranged enemy)
     this.aware       = 45 * 8;        // pixel radius (~360px)
     this.power       = 10;
     this.attackTimeout = 0;
