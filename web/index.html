@@ -22,12 +22,13 @@
     .below {
       margin-top: 32px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 28px;
       width: 800px;
       max-width: 100%;
     }
 
-    section { width: auto; }
+    p { font-size: 14px; line-height: 1.7; color: #ccc; max-width: 560px; }
 
     h2 {
       font-size: 11px;
@@ -37,7 +38,7 @@
       margin-bottom: 12px;
     }
 
-    table { border-collapse: collapse; width: 100%; }
+    table { border-collapse: collapse; width: 267px; }
     td { padding: 3px 0; font-size: 14px; line-height: 1.6; }
     td:first-child { color: #aaa; padding-right: 16px; white-space: nowrap; }
     td:last-child { color: #eee; }
@@ -76,6 +77,13 @@
         <tr><td>Right click</td> <td>Melee</td></tr>
         <tr><td>R</td>           <td>Reload</td></tr>
       </tbody></table>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p>Watch Your Hat was created in 24 hours for the inaugural University of Tulsa / Association of Computing Machinery game hackathon.
+        It was built with python and pygame, and has been ported to javascript for web showcase.</p>
+      <p>The game originally featured LAN multiplayer, but this was not included in the web port.</p>
     </section>
 
     <section>
