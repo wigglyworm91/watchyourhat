@@ -55,9 +55,13 @@ class GameScene extends Phaser.Scene {
       if (e.key === 'i' || e.key === 'I') {
         this.invincible = !this.invincible;
       }
+      if (e.key === 'p' || e.key === 'P') {
+        this.worldPaused = !this.worldPaused;
+      }
     });
 
-    this.invincible = false;
+    this.invincible  = false;
+    this.worldPaused = false;
 
     // ── Bullet tracer line (world-space Graphics) ─────────────
     this.bulletLine = this.add.graphics().setDepth(3);
@@ -91,6 +95,11 @@ class GameScene extends Phaser.Scene {
     // Invincibility indicator (top-right)
     this.invincibleText = this.add.text(SW - 10, 5, 'INVINCIBLE', {
       color: '#ffff00', fontSize: '13px', fontFamily: 'monospace',
+    }).setOrigin(1, 0).setScrollFactor(0).setDepth(9).setVisible(false);
+
+    // Pause indicator (top-right, below invincible)
+    this.pausedText = this.add.text(SW - 10, 20, 'PAUSED', {
+      color: '#00ffff', fontSize: '13px', fontFamily: 'monospace',
     }).setOrigin(1, 0).setScrollFactor(0).setDepth(9).setVisible(false);
 
     // ── Crosshair ─────────────────────────────────────────────
@@ -168,8 +177,10 @@ class GameScene extends Phaser.Scene {
     }
 
     // ── Enemy updates ─────────────────────────────────────────
-    for (const e of this.enemies) e.update(delta);
-    this.enemies = this.enemies.filter(e => !e.destroyed);
+    if (!this.worldPaused) {
+      for (const e of this.enemies) e.update(delta);
+      this.enemies = this.enemies.filter(e => !e.destroyed);
+    }
 
     // ── Gem collection ────────────────────────────────────────
     for (const gem of this.gems) {
@@ -186,7 +197,7 @@ class GameScene extends Phaser.Scene {
     this.gems = this.gems.filter(g => g.active);
 
     // ── Enemy contact damage ──────────────────────────────────
-    if (hero.alive && !this.invincible && this.time.now > this.spawnImmunityUntil) {
+    if (hero.alive && !this.invincible && !this.worldPaused && this.time.now > this.spawnImmunityUntil) {
       for (const e of this.enemies) {
         if (!e.alive || e.attackTimeout > 0) continue;
         const dx = Math.abs(hero.x - e.x);
@@ -211,6 +222,7 @@ class GameScene extends Phaser.Scene {
     // ── HUD updates ───────────────────────────────────────────
     this.ammoText.setText(hero.reloadTimeout > 0 ? 'Reloading...' : String(hero.ammo));
     this.invincibleText.setVisible(this.invincible);
+    this.pausedText.setVisible(this.worldPaused);
     this.drawHeroHP();
   }
 
